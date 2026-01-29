@@ -1,0 +1,57 @@
+<div class="card">
+  <h1>Additional information</h1>
+
+  <form [formGroup]="form">
+    <label>
+      Country *
+      <input type="text" formControlName="addressCountry" />
+    </label>
+
+    <label>
+      City *
+      <input type="text" formControlName="city" />
+    </label>
+
+    <label>
+      Street *
+      <input type="text" formControlName="street" />
+    </label>
+
+    <label>
+      Date of birth *
+      <input type="date" formControlName="birthDate" />
+    </label>
+
+    <label>
+      Gender *
+      <select formControlName="gender">
+        <option value="">Select gender</option>
+        <option *ngFor="let g of genders" [value]="g">
+          {{ g }}
+        </option>
+      </select>
+    </label>
+
+    <div *ngIf="isUnderage()" class="guardian">
+      <h3>Guardian information</h3>
+
+      <label>
+        Full name *
+        <input type="text" formControlName="guardianName" />
+      </label>
+
+      <label>
+        Email *
+        <input type="email" formControlName="guardianEmail" />
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="secondary" (click)="back.emit()">
+        Back
+      </button>
+
+      <button type="button" class="primary" (click)="submit()">Continue</button>
+    </div>
+  </form>
+</div>

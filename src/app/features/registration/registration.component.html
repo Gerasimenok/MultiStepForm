@@ -1,0 +1,44 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Registration</h2>
+
+      <button class="reset-btn" (click)="resetRegistration()">
+        Start new registration
+      </button>
+    </div>
+
+    <ul class="steps">
+      <li
+        *ngFor="let step of steps(); let i = index; trackBy: trackById"
+        [class.active]="isActive(step)"
+        [class.disabled]="isDisabled(i)"
+        (click)="goTo(i)"
+      >
+        {{ step.title }}
+      </li>
+    </ul>
+  </aside>
+
+  <main class="content">
+    <app-step-method
+      *ngIf="currentStep().id === 'method'"
+      (selectEmail)="onMethodSelected('email')"
+      (selectSocial)="onMethodSelected('social')"
+    />
+
+    <app-step-email
+      *ngIf="currentStep().id === 'email'"
+      (continue)="next()"
+      (back)="back()"
+    />
+
+    <app-step-additional
+      *ngIf="currentStep().id === 'additional'"
+      (continue)="next()"
+      (back)="back()"
+    />
+
+    <app-step-terms *ngIf="currentStep().id === 'terms'" (back)="back()" />
+  </main>
+</div>

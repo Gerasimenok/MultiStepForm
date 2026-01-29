@@ -1,0 +1,48 @@
+<div class="card">
+  <ng-container *ngIf="!completed">
+    <h1>Terms & Conditions</h1>
+
+    <form [formGroup]="form">
+      <label class="checkbox">
+        <input type="checkbox" formControlName="acceptedTerms" />
+        <span>I accept the terms of service</span>
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" formControlName="acceptedPersonalData" />
+        <span>I agree to personal data processing</span>
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" formControlName="newsletter" />
+        <span>Subscribe to newsletter</span>
+      </label>
+
+      <div class="actions">
+        <button type="button" class="secondary" (click)="back.emit()">
+          Back
+        </button>
+
+        <button
+          type="button"
+          class="primary"
+          [disabled]="form.invalid"
+          (click)="submit()"
+        >
+          Finish registration
+        </button>
+      </div>
+    </form>
+  </ng-container>
+
+  <ng-container *ngIf="completed">
+    <div class="success">
+      <div class="icon">🎉</div>
+      <h1>Registration completed</h1>
+      <p>
+        Your account has been successfully created. You can now continue using
+        the service.
+      </p>
+    </div>
+  </ng-container>
+</div>

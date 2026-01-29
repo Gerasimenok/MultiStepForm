@@ -1,0 +1,70 @@
+<div class="card">
+  <h1>Email registration</h1>
+
+  <form [formGroup]="form">
+    <label>
+      Email *
+      <input type="email" formControlName="email" />
+
+      <small *ngIf="form.controls.email.touched && form.controls.email.errors">
+        <span *ngIf="form.controls.email.errors['required']">
+          Email is required
+        </span>
+        <span *ngIf="form.controls.email.errors['email']">
+          Enter a valid email address
+        </span>
+      </small>
+    </label>
+
+    <label>
+      Full name *
+      <input type="text" formControlName="name" />
+
+      <small *ngIf="form.controls.name.touched && form.controls.name.errors">
+        <span *ngIf="form.controls.name.errors['required']">
+          Name is required
+        </span>
+        <span *ngIf="form.controls.name.errors['minlength']">
+          Minimum 2 characters
+        </span>
+        <span *ngIf="form.controls.name.errors['pattern']">
+          Only letters are allowed
+        </span>
+      </small>
+    </label>
+
+    <label>
+      Country *
+      <select formControlName="country">
+        <option value="">Select country</option>
+        <option *ngFor="let c of countries" [value]="c">
+          {{ c }}
+        </option>
+      </select>
+    </label>
+
+    <label *ngIf="form.controls.country.value">
+      Phone number (optional)
+      <div class="phone">
+        <input
+          type="text"
+          placeholder="+1"
+          formControlName="phoneCountryCode"
+        />
+        <input
+          type="text"
+          placeholder="5551234567"
+          formControlName="phoneNumber"
+        />
+      </div>
+    </label>
+
+    <div class="actions">
+      <button type="button" class="secondary" (click)="back.emit()">
+        Back
+      </button>
+
+      <button type="button" class="primary" (click)="submit()">Continue</button>
+    </div>
+  </form>
+</div>
